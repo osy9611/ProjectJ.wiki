@@ -62,30 +62,30 @@ Project J에서는 UI의 전체적인 관리를 위해 UI System을 구현했다
     - UIManager를 활용하여 UI를 동적으로 로드 및 관리
     - UI_Popup을 Stack 구조로 관리하여 추적 및 이전 UI_Popup 복구 기능 구현
     - 주요 코드
-    
-    ```csharp
-    private Stack<UI_Popup> popupStack = new Stack<UI_Popup>();
-    
-    public void ShowPopupUI<T>(string name = null) where T : UI_Popup
-    {
-        if (popupInfos.TryGetValue(name, out var popup))
-        {
-            popup.gameObject.SetActive(true);
-            popupStack.Push(popup);
-        }
-    }
-    
-    public void ClosePopupUI()
-    {
-        if (popupStack.Count == 0)
-            return;
         
-        UI_Popup popup = popupStack.Pop();
-        popup.gameObject.SetActive(false);
-        orderLayer--;
-    }
-    
-    ```
+        ```csharp
+        private Stack<UI_Popup> popupStack = new Stack<UI_Popup>();
+        
+        public void ShowPopupUI<T>(string name = null) where T : UI_Popup
+        {
+            if (popupInfos.TryGetValue(name, out var popup))
+            {
+                popup.gameObject.SetActive(true);
+                popupStack.Push(popup);
+            }
+        }
+        
+        public void ClosePopupUI()
+        {
+            if (popupStack.Count == 0)
+                return;
+            
+            UI_Popup popup = popupStack.Pop();
+            popup.gameObject.SetActive(false);
+            orderLayer--;
+        }
+        
+        ```
     
 - UI 이벤트 처리 시스템
     - UI_EventHandler를 활용하여 입력 이벤트를 통합 관리
